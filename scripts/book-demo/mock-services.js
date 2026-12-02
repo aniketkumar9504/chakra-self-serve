@@ -40,6 +40,10 @@ const COMPANIES = {
     company: "Northwind Traders", size: "1,001–5,000", role: "Head of talent",
     location: null, country: null, timezone: null, tier: "enterprise", customer: false,
   },
+  "tcs.com": {
+    company: "TCS", size: "10,000+", role: "Talent acquisition",
+    location: "Mumbai", country: "IN", timezone: "IST", tier: "enterprise", customer: true,
+  },
 };
 
 /* Countries the location selector offers → each maps to a sales region (drives

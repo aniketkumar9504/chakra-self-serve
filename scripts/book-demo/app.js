@@ -48,6 +48,9 @@ const state = {
   contactError: "",
   contactName: "",
   contactMsg: "",
+  tcsMsg: "",          // existing-customer (tcs.com) fork: hiring-solutions message
+  tcsError: "",
+  tcsSent: false,
   rep: null,
   slots: null,
   selectedDayId: null,
@@ -91,6 +94,13 @@ const personalEmail = (e) => {
 const internalEmail = (e) => {
   const d = String(e).trim().toLowerCase().split("@")[1];
   return !!d && (d === "hackerrank.com" || d.endsWith(".hackerrank.com"));
+};
+// Existing HRW-customer domains whose people often arrive to practice, not buy —
+// route them to a practice-vs-hiring fork instead of the booking flow.
+const EXISTING_CUSTOMER_DOMAINS = new Set(["tcs.com"]);
+const existingCustomerFork = (e) => {
+  const d = String(e).trim().toLowerCase().split("@")[1];
+  return !!d && EXISTING_CUSTOMER_DOMAINS.has(d);
 };
 const avatar = (initials, cls = "") =>
   `<span class="bd-avatar ${cls}" aria-hidden="true">${esc(initials)}</span>`;
@@ -178,7 +188,9 @@ function render() {
   syncLayoutToggle();
   // Hide the testimonial strip on the confirmation (thank-you) screen.
   const trust = document.querySelector(".bd-trust");
-  if (trust) trust.style.display = state.screen === "confirm" ? "none" : "";
+  if (trust) trust.style.display = (state.screen === "confirm" || state.screen === "existingFork") ? "none" : "";
+  // The existing-customer fork drops the page gradient (cards sit on plain white).
+  document.body.classList.toggle("bd-plain-bg", state.screen === "existingFork");
   afterMount();
 }
 
@@ -193,6 +205,7 @@ const SCREENS = {
   loading: renderLoading,
   location: renderLocation,
   fork: renderFork,
+  existingFork: renderExistingFork,
   community: renderCommunity,
   book: renderBook,
   confirm: renderConfirm,
@@ -550,6 +563,81 @@ function renderFork() {
         <input class="bd-input" type="text" id="bd-company" name="company" placeholder="Company name" />
         <button class="bd-btn bd-btn--primary bd-btn--block" type="submit">Continue</button>
       </form>
+    </div>
+  </main>`;
+}
+
+/* ---- Existing-customer fork (e.g. tcs.com) ----
+   The company already has a HackerRank for Work account, but many of their
+   people arrive wanting to practice. Offer practice up front, and let anyone
+   after more hiring solutions message their account team. */
+function renderExistingFork() {
+  if (state.tcsSent) {
+    return `
+    <main class="bd-screen bd-fork" aria-labelledby="bd-xf-done">
+      <div class="bd-card bd-fork__card">
+        <span class="bd-check" aria-hidden="true">✓</span>
+        <h1 class="bd-h1" id="bd-xf-done">Thanks — we'll be in touch</h1>
+        <p class="bd-sub">Your HackerRank account team will reach out${state.email ? ` to ${esc(state.email)}` : ""} shortly.</p>
+        <button class="bd-link bd-back" type="button" data-action="restart">Back to start</button>
+      </div>
+    </main>`;
+  }
+  return `
+  <main class="bd-screen bd-xfork" aria-labelledby="bd-xf-title">
+    <header class="bd-xfork__head">
+      <h1 class="bd-h1" id="bd-xf-title">Your organization already has an account with us</h1>
+      <p class="bd-sub">What are you here for?</p>
+    </header>
+    <div class="bd-aud">
+      <div class="hr1-aud__row">
+
+        <!-- Hiring (companies): open by default -->
+        <div class="hr1-aud__card hr1-aud__card--co is-on" data-hr1-aud>
+          <div class="hr1-aud__fx hr1-aud__on hr1-aud__e1" aria-hidden="true"><span><img src="assets/aud/aud-ellipse-744.svg" alt="" /></span></div>
+          <div class="hr1-aud__fx hr1-aud__on hr1-aud__e2" aria-hidden="true"><img src="assets/aud/aud-ellipse-745.svg" alt="" /></div>
+          <img class="hr1-aud__fx hr1-aud__on hr1-aud__grid hr1-aud__grid--1" src="assets/aud/aud-grid1.svg" alt="" aria-hidden="true" />
+          <img class="hr1-aud__fx hr1-aud__on hr1-aud__grid hr1-aud__grid--2" src="assets/aud/aud-grid2.svg" alt="" aria-hidden="true" />
+          <img class="hr1-aud__fx hr1-aud__off hr1-aud__grid hr1-aud__grid--idle" src="assets/aud/aud-grid-idle.svg" alt="" aria-hidden="true" />
+          <span class="hr1-aud__badge hr1-aud__badge--co">
+            <img class="hr1-aud__on" src="assets/aud/aud-chat.webp" alt="" />
+            <img class="hr1-aud__off" src="assets/aud/aud-chat-idle.webp" alt="" />
+          </span>
+          <div class="hr1-aud__foot">
+            <h3 class="hr1-aud__title">Hiring solutions for ${esc(companyHint(state.email) || "your team")}</h3>
+            <p class="hr1-aud__sub">Add seats, new products, or talk to your account team.</p>
+            <form class="hr1-aud__reveal" data-action="tcs-submit" novalidate>
+              <textarea class="bd-input bd-textarea" id="bd-tcs-msg" rows="3"
+                placeholder="What would you like to explore?">${esc(state.tcsMsg)}</textarea>
+              ${state.tcsError ? `<p class="bd-error" role="alert">${esc(state.tcsError)}</p>` : ""}
+              <button type="submit" class="hr1-btn hr1-btn--dark hr1-btn--sm">
+                Reach out to us
+                <img src="assets/aud/icon-arrow-right.svg" alt="" width="16" height="16" />
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Practice (builders) -->
+        <div class="hr1-aud__card hr1-aud__card--dev" data-hr1-aud>
+          <img class="hr1-aud__fx hr1-aud__on hr1-aud__g16" src="assets/aud/aud-grad16.svg" alt="" aria-hidden="true" />
+          <span class="hr1-aud__fx hr1-aud__on hr1-aud__dblob" aria-hidden="true"></span>
+          <img class="hr1-aud__fx hr1-aud__off hr1-aud__code" src="assets/aud/aud-code.webp" alt="" aria-hidden="true" />
+          <img class="hr1-aud__fx hr1-aud__on hr1-aud__code" src="assets/aud/aud-code-on.webp" alt="" aria-hidden="true" />
+          <span class="hr1-aud__badge hr1-aud__badge--dev">
+            <img class="hr1-aud__off" src="assets/aud/aud-headphones.webp" alt="" />
+            <img class="hr1-aud__on" src="assets/aud/aud-phones-on.webp" alt="" />
+          </span>
+          <div class="hr1-aud__foot">
+            <h3 class="hr1-aud__title">Prepare &amp; practice</h3>
+            <p class="hr1-aud__sub">Sharpen your skills and prep for interviews with millions of developers.</p>
+            <div class="hr1-aud__reveal">
+              <button type="button" class="hr1-btn hr1-btn--light hr1-btn--sm" data-action="fork" data-path="practice">Join the community</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
   </main>`;
 }
@@ -1064,6 +1152,14 @@ app.addEventListener("submit", (e) => {
       return;
     }
     state.emailPersonal = false;
+    // Existing HRW customer (e.g. tcs.com) → practice-vs-hiring fork, not booking.
+    if (existingCustomerFork(val)) {
+      state.email = val;
+      state.tcsSent = false; state.tcsMsg = ""; state.tcsError = "";
+      state.protoState = null;
+      setScreen("existingFork");
+      return;
+    }
     // Default flow: go straight to the calendar; details are enriched and shown
     // (editable) on the booking screen. Internal HackerRank emails keep the
     // step-by-step reveal → confirm → pick-a-slot flow.
@@ -1117,6 +1213,13 @@ app.addEventListener("submit", (e) => {
     state.contactError = "";
     state.contactSent = true;
     render();
+  } else if (action === "tcs-submit") {
+    // Existing-customer hiring-solutions message → confirmation.
+    state.tcsMsg = document.getElementById("bd-tcs-msg").value.trim();
+    if (!state.tcsMsg) { state.tcsError = "Add a short note so we can route you to the right team."; render(); return; }
+    state.tcsError = "";
+    state.tcsSent = true;
+    render();
   } else if (action === "community-submit") {
     // mock: pretend the community account is created
     alert("Community account created (mock).");
@@ -1153,6 +1256,8 @@ app.addEventListener("input", (e) => {
     updateCountryList();
   } else if (e.target.id === "bd-company-name") {
     state.companyValue = e.target.value; // keep so a re-render doesn't clear it
+  } else if (e.target.id === "bd-tcs-msg") {
+    state.tcsMsg = e.target.value;
   } else if (e.target.id === "bd-note") {
     state.bookingNote = e.target.value; // keep so day/time re-render doesn't clear it
   }
@@ -1462,8 +1567,43 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* ---- focus management ---- */
+/* "For Companies / For Builders" card interaction (ported): hover/focus opens a
+   card; leaving settles on the first; cursor-following blob + pattern reveal. */
+function initAudCards() {
+  const cards = [...app.querySelectorAll("[data-hr1-aud]")];
+  if (!cards.length) return;
+  const open = (card) => cards.forEach((c) => c.classList.toggle("is-on", c === card));
+  let intent = 0;
+  const later = (card) => { clearTimeout(intent); intent = window.setTimeout(() => open(card), 80); };
+  cards.forEach((card) => {
+    card.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") later(card); });
+    card.addEventListener("focusin", () => { clearTimeout(intent); open(card); });
+  });
+  cards[0].parentElement.addEventListener("pointerleave", () => later(cards[0]));
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    cards.forEach((card) => {
+      const blobs = [...card.querySelectorAll(".hr1-aud__e1, .hr1-aud__e2, .hr1-aud__dblob")];
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left - card.clientLeft;
+        const y = e.clientY - r.top - card.clientTop;
+        const homes = blobs.map((b) => ({ x: b.offsetLeft + b.offsetWidth / 2, y: b.offsetTop + b.offsetHeight / 2 }));
+        card.style.setProperty("--mx", `${x}px`);
+        card.style.setProperty("--my", `${y}px`);
+        card.classList.add("is-hover");
+        blobs.forEach((b, i) => { b.style.translate = `${(x - homes[i].x) * 0.8}px ${(y - homes[i].y) * 0.8}px`; });
+      });
+      card.addEventListener("pointerleave", () => {
+        card.classList.remove("is-hover");
+        blobs.forEach((b) => { b.style.translate = "0 0"; });
+      });
+    });
+  }
+}
+
 function afterMount() {
   if (state.layout === "v3") initVoiceVideo();
+  if (state.screen === "existingFork") initAudCards();
   const h1 = app.querySelector(".bd-h1");
   if (h1 && state.screen !== "book") h1.setAttribute("tabindex", "-1");
   if (state.countryOpen) {
