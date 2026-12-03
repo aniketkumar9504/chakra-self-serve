@@ -586,7 +586,7 @@ function renderExistingFork() {
   return `
   <main class="bd-screen bd-xfork" aria-labelledby="bd-xf-title">
     <header class="bd-xfork__head">
-      <h1 class="bd-h1" id="bd-xf-title" style="--i:0">Your organization already has an account with us</h1>
+      <h1 class="bd-h1" id="bd-xf-title" style="--i:0">Your organization${companyHint(state.email) ? ` (${esc(companyHint(state.email))})` : ""} already has an account with us</h1>
       <p class="bd-sub" style="--i:1">What are you here for?</p>
     </header>
     <div class="bd-aud">
