@@ -33,6 +33,9 @@ body {
 body.bd-plain-bg {
   background-color: #fff;
   background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.24) 37.747%, rgba(220, 220, 220, 0.24));
+  background-size: 100% 100%;
+  background-position: 0 0;
+  background-repeat: no-repeat;
 }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
