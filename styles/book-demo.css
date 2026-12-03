@@ -30,7 +30,10 @@ body {
   letter-spacing: 0.16px;
 }
 
-body.bd-plain-bg { background-image: none; background-color: #fff; }
+body.bd-plain-bg {
+  background-color: #fff;
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.24) 37.747%, rgba(220, 220, 220, 0.24));
+}
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
