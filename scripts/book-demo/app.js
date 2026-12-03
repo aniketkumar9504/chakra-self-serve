@@ -605,8 +605,8 @@ function renderExistingFork() {
           </span>
           <div class="hr1-aud__foot">
             <h3 class="hr1-aud__title">Hiring solutions for ${esc(companyHint(state.email) || "your team")}</h3>
-            <p class="hr1-aud__sub">Add seats, new products, or talk to your account team.</p>
             <form class="hr1-aud__reveal" data-action="tcs-submit" novalidate>
+              <p class="hr1-aud__sub">Add seats, new products, or talk to your account team.</p>
               <textarea class="bd-input bd-textarea" id="bd-tcs-msg" rows="3"
                 placeholder="What would you like to explore?">${esc(state.tcsMsg)}</textarea>
               ${state.tcsError ? `<p class="bd-error" role="alert">${esc(state.tcsError)}</p>` : ""}
@@ -630,8 +630,8 @@ function renderExistingFork() {
           </span>
           <div class="hr1-aud__foot">
             <h3 class="hr1-aud__title">Prepare &amp; practice</h3>
-            <p class="hr1-aud__sub">Sharpen your skills and prep for interviews with millions of developers.</p>
             <div class="hr1-aud__reveal">
+              <p class="hr1-aud__sub">Sharpen your skills and prep for interviews with millions of developers.</p>
               <button type="button" class="hr1-btn hr1-btn--light hr1-btn--sm" data-action="fork" data-path="practice">Join the community</button>
             </div>
           </div>

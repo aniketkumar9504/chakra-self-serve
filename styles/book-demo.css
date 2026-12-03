@@ -461,7 +461,7 @@ img { display: block; max-width: 100%; }
 
 .hr1-aud__row { display: flex; gap: 20px; height: 506px; }
 .hr1-aud__card {
-  position: relative; display: flex; flex-direction: column; justify-content: center;
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end;
   height: 100%; padding: 24px; background: #fff;
   border: 1px solid var(--hr-rule); border-radius: 20px; overflow: clip;
   --on: 0; flex: 0 1 338px; min-width: min-content; --hr1-rv: 1600px;
@@ -473,7 +473,7 @@ img { display: block; max-width: 100%; }
 .hr1-aud__on { opacity: calc(var(--a, 1) * var(--on)); }
 .hr1-aud__off { opacity: calc(var(--a, 1) * (1 - var(--on))); }
 .hr1-aud__card > .hr1-aud__fx { position: absolute; pointer-events: none; }
-.hr1-aud__card > :not(.hr1-aud__fx) { position: relative; }
+.hr1-aud__card > :not(.hr1-aud__fx):not(.hr1-aud__badge) { position: relative; }
 .hr1-aud__e1, .hr1-aud__e2, .hr1-aud__g16 { transition: translate 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
 .hr1-aud__e1 { left: -273.57px; top: 133.71px; width: 867.471px; height: 570.58px; display: grid; place-items: center; }
 .hr1-aud__e1 span { position: relative; width: 799.959px; height: 419.954px; transform: rotate(-11.46deg); }
@@ -530,7 +530,8 @@ img { display: block; max-width: 100%; }
   max-height: 0; opacity: 0; overflow: hidden;
   transition: max-height 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
 }
-.hr1-aud__card.is-on .hr1-aud__reveal { max-height: 260px; opacity: 1; }
+.hr1-aud__card:hover .hr1-aud__reveal,
+.hr1-aud__card:focus-within .hr1-aud__reveal { max-height: 320px; opacity: 1; }
 .hr1-aud__reveal .bd-textarea { min-height: 84px; background: rgba(255, 255, 255, 0.85); }
 .hr1-aud__reveal .hr1-btn { align-self: flex-start; }
 @media (min-width: 1024px) {
