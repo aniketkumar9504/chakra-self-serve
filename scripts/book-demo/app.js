@@ -586,14 +586,14 @@ function renderExistingFork() {
   return `
   <main class="bd-screen bd-xfork" aria-labelledby="bd-xf-title">
     <header class="bd-xfork__head">
-      <h1 class="bd-h1" id="bd-xf-title">Your organization already has an account with us</h1>
-      <p class="bd-sub">What are you here for?</p>
+      <h1 class="bd-h1" id="bd-xf-title" style="--i:0">Your organization already has an account with us</h1>
+      <p class="bd-sub" style="--i:1">What are you here for?</p>
     </header>
     <div class="bd-aud">
       <div class="hr1-aud__row">
 
         <!-- Hiring (companies): open by default -->
-        <div class="hr1-aud__card hr1-aud__card--co is-on" data-hr1-aud>
+        <div class="hr1-aud__card hr1-aud__card--co is-on" data-hr1-aud style="--i:2">
           <div class="hr1-aud__fx hr1-aud__on hr1-aud__e1" aria-hidden="true"><span><img src="assets/aud/aud-ellipse-744.svg" alt="" /></span></div>
           <div class="hr1-aud__fx hr1-aud__on hr1-aud__e2" aria-hidden="true"><img src="assets/aud/aud-ellipse-745.svg" alt="" /></div>
           <img class="hr1-aud__fx hr1-aud__on hr1-aud__grid hr1-aud__grid--1" src="assets/aud/aud-grid1.svg" alt="" aria-hidden="true" />
@@ -619,7 +619,7 @@ function renderExistingFork() {
         </div>
 
         <!-- Practice (builders) -->
-        <div class="hr1-aud__card hr1-aud__card--dev" data-hr1-aud>
+        <div class="hr1-aud__card hr1-aud__card--dev" data-hr1-aud style="--i:3">
           <img class="hr1-aud__fx hr1-aud__on hr1-aud__g16" src="assets/aud/aud-grad16.svg" alt="" aria-hidden="true" />
           <span class="hr1-aud__fx hr1-aud__on hr1-aud__dblob" aria-hidden="true"></span>
           <img class="hr1-aud__fx hr1-aud__off hr1-aud__code" src="assets/aud/aud-code.webp" alt="" aria-hidden="true" />

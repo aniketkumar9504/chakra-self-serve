@@ -418,6 +418,20 @@ img { display: block; max-width: 100%; }
   min-height: calc(100vh - 64px);
   display: flex; flex-direction: column; justify-content: center;
 }
+/* Staggered reveal — header lines, then the two cards, appear one by one. */
+@keyframes bd-aud-enter {
+  from { opacity: 0; translate: 0 10px; filter: blur(6px); }
+  to   { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+.bd-xfork__head .bd-h1,
+.bd-xfork__head .bd-sub,
+.bd-xfork .hr1-aud__card {
+  animation: bd-aud-enter 0.5s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 0.08s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bd-xfork__head .bd-h1, .bd-xfork__head .bd-sub, .bd-xfork .hr1-aud__card { animation: none; }
+}
 .bd-xfork__head { text-align: center; }
 .bd-xfork__org {
   display: inline-block; margin: 0 0 16px; padding: 6px 16px;
