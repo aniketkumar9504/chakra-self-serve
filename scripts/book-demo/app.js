@@ -599,38 +599,29 @@ function renderExistingFork() {
   // In-card variant: the two choices sit inside the right stage card, where the
   // calendar would appear — reached via ?fork=incard / <body data-fork="incard">.
   if (forkVariant === "incard") {
-    // Hiring solutions expands in place into a short message box ("reach out to
-    // us"); Prepare & practice stays a plain redirect to the community.
-    const hiring = state.tcsHiringOpen
-      ? `
-          <div class="bd-optcard bd-optcard--primary bd-optcard--open">
-            <span class="bd-optcard__title">Hiring solutions</span>
-            <span class="bd-optcard__desc">Add seats or products, or reach your account team.</span>
-            <form class="bd-forkcard__form" data-action="tcs-submit" novalidate>
-              <textarea class="bd-input bd-textarea" id="bd-tcs-msg" rows="3"
-                placeholder="What would you like to explore?">${esc(state.tcsMsg)}</textarea>
-              ${state.tcsError ? `<p class="bd-error" role="alert">${esc(state.tcsError)}</p>` : ""}
-              <button type="submit" class="bd-btn bd-btn--primary">Reach out to us</button>
-            </form>
-          </div>`
-      : `
-          <button class="bd-optcard bd-optcard--primary" type="button" data-action="tcs-hiring">
-            <span class="bd-optcard__title">Hiring solutions</span>
-            <span class="bd-optcard__desc">Add seats or products, or reach your account team.</span>
-          </button>`;
+    // Hiring solutions is the primary path: a large message box to reach the
+    // account team. Prepare & practice is a quiet subline link to the community.
     const inner = `
       <div class="bd-forkcard">
+        <button class="bd-link bd-forkcard__back" type="button" data-action="back">
+          <span aria-hidden="true">←</span> Back
+        </button>
         <div class="bd-forkcard__head">
           <h2 class="bd-h2">Your organization${org ? ` (${esc(org)})` : ""} already has an account</h2>
-          <p class="bd-sub">What are you here for?</p>
+          <p class="bd-sub">Tell us what you're looking for and your account team will reach out.</p>
         </div>
-        <div class="bd-forkcard__opts">
-          ${hiring}
-          <button class="bd-optcard" type="button" data-action="fork" data-path="practice">
-            <span class="bd-optcard__title">Prepare &amp; practice</span>
-            <span class="bd-optcard__desc">Sharpen your skills with the HackerRank community.</span>
-          </button>
-        </div>
+        <form class="bd-forkcard__hiring" data-action="tcs-submit" novalidate>
+          <label class="bd-forkcard__label" for="bd-tcs-msg">Hiring solutions</label>
+          <p class="bd-forkcard__hint">Add seats or products, or reach your account team.</p>
+          <textarea class="bd-input bd-textarea bd-textarea--lg" id="bd-tcs-msg" rows="6"
+            placeholder="What would you like to explore?">${esc(state.tcsMsg)}</textarea>
+          ${state.tcsError ? `<p class="bd-error" role="alert">${esc(state.tcsError)}</p>` : ""}
+          <button type="submit" class="bd-btn bd-btn--primary">Reach out to us</button>
+        </form>
+        <p class="bd-forkcard__dev">
+          Looking to prepare &amp; practice?
+          <button class="bd-link bd-forkcard__devlink" type="button" data-action="fork" data-path="practice">Join the community →</button>
+        </p>
       </div>`;
     return stageLayout(`<div class="bd-v1card bd-v1card--fork">${inner}</div>`);
   }

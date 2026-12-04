@@ -1054,9 +1054,22 @@ img { display: block; max-width: 100%; }
 /* In-card existing-customer fork: two choices inside the stage card (matches the
    loader/calendar height so the hand-off doesn't shift). */
 .bd-v1card--fork { min-height: 512px; display: flex; flex-direction: column; justify-content: center; }
-.bd-forkcard { display: flex; flex-direction: column; gap: 22px; }
+.bd-forkcard { display: flex; flex-direction: column; gap: 18px; font-family: var(--font-ds); }
+/* Back link, pinned to the top of the card. */
+.bd-forkcard__back { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; color: var(--muted-foreground); font-weight: 500; }
+.bd-forkcard__back:hover { color: var(--foreground); }
 .bd-forkcard__head .bd-h2 { margin: 0; font-family: var(--font-heading, Georgia, serif); font-weight: 400; font-size: clamp(20px, 2vw, 26px); line-height: 1.15; }
 .bd-forkcard__head .bd-sub { margin: 8px 0 0; }
+/* Hiring solutions: the primary message box. */
+.bd-forkcard__hiring { display: flex; flex-direction: column; gap: 6px; }
+.bd-forkcard__label { font-family: var(--font-ds); font-size: var(--hrds-text-subtitle-lg); font-weight: 500; color: var(--foreground); }
+.bd-forkcard__hint { margin: 0 0 6px; color: var(--muted-foreground); font-size: var(--hrds-text-body-sm); }
+.bd-textarea--lg { min-height: 132px; resize: vertical; }
+.bd-forkcard__hiring .bd-btn { align-self: flex-start; margin-top: 12px; }
+/* Prepare & practice: a quiet developer subline, not a full card. */
+.bd-forkcard__dev { margin: 0; color: var(--muted-foreground); font-size: var(--hrds-text-body-md); }
+.bd-forkcard__devlink { font-weight: 500; color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
+.bd-forkcard__devlink:hover { color: var(--success-foreground, #0a8a48); }
 .bd-forkcard__opts { display: flex; flex-direction: column; gap: 12px; }
 @media (max-width: 920px) { .bd-v1card--fork { min-height: 0; } }
 /* Match the identify card's height to the left text block (heading + checklist)
