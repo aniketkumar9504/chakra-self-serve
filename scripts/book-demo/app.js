@@ -984,11 +984,12 @@ async function goFromEmail(email, { viaProto = false } = {}) {
   // Reuse the profile from the identify-screen validation when it's the same
   // email (no second lookup); otherwise enrich now.
   let profile;
+  // Fake a ~2s "finding the right person" load before the calendar.
   if (!viaProto && state.validated && state.validatedEmail === email && state.profile) {
     profile = state.profile;
-    await delay(450);
+    await delay(2000);
   } else {
-    [profile] = await Promise.all([enrich(email), delay(700)]);
+    [profile] = await Promise.all([enrich(email), delay(2000)]);
   }
   proceed(applyFormData(profile));
 }
