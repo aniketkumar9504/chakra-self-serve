@@ -188,11 +188,11 @@ function render() {
   renderProtoBar();
   syncLayoutToggle();
   // Hide the testimonial strip on the confirmation (thank-you) screen.
-  const onFork = state.screen === "existingFork" || (state.screen === "loading" && state.pendingFork);
   const trust = document.querySelector(".bd-trust");
-  if (trust) trust.style.display = (state.screen === "confirm" || onFork) ? "none" : "";
-  // The existing-customer fork (and its loader) drop the page gradient onto plain bg.
-  document.body.classList.toggle("bd-plain-bg", onFork);
+  if (trust) trust.style.display = (state.screen === "confirm" || state.screen === "existingFork") ? "none" : "";
+  // The existing-customer fork drops the page gradient onto plain bg (its loader
+  // uses the normal in-card loader on the gradient, like every other email).
+  document.body.classList.toggle("bd-plain-bg", state.screen === "existingFork");
   afterMount();
 }
 
@@ -494,10 +494,6 @@ function renderLoading() {
       <div class="bd-spinner" aria-hidden="true"></div>
       <p class="bd-loading__text">${esc(state.loadingText)}</p>
     </div>`;
-  // Loading before the existing-customer fork: a centered spinner on the plain bg.
-  if (state.pendingFork) {
-    return `<main class="bd-screen bd-xfork" aria-busy="true">${spinner}</main>`;
-  }
   if (state.layout === "v3") {
     // Slot selection stands on its own (no testimonial) → centered booking view.
     return v2Layout(spinner);
@@ -1166,8 +1162,9 @@ app.addEventListener("submit", (e) => {
       state.email = val;
       state.tcsSent = false; state.tcsMsg = ""; state.tcsError = "";
       state.protoState = null;
-      // Fake a ~2s lookup, then show the fork.
-      state.loadingText = `Looking up ${companyHint(val) || "your organization"}…`;
+      // Same in-card loader as every other email (~2s), then the full-screen fork.
+      const hint = companyHint(val);
+      state.loadingText = hint ? `Finding the right person for ${hint}…` : "Getting things ready…";
       state.pendingFork = true;
       setScreen("loading");
       delay(2000).then(() => {
