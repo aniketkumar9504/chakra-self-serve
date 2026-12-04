@@ -19,6 +19,9 @@ const urlProduct = validProducts.includes(params.get("product")) ? params.get("p
 // selector, no checklist). v3 is set per-page via <body data-layout="v3">.
 const layoutHint = params.get("layout") || (document.body && document.body.dataset.layout) || "";
 const initLayout = layoutHint === "v2" ? "v2" : layoutHint === "v3" ? "v3" : "v1";
+// Existing-customer fork presentation: "fullscreen" (split panels, default) or
+// "incard" (the two choices sit inside the right stage card, like the calendar).
+const forkVariant = params.get("fork") || (document.body && document.body.dataset.fork) || "fullscreen";
 
 const state = {
   screen: "identify",
@@ -188,11 +191,12 @@ function render() {
   renderProtoBar();
   syncLayoutToggle();
   // Hide the testimonial strip on the confirmation (thank-you) screen.
+  // Only the full-screen fork takes over the page (plain bg, no strip); the
+  // in-card fork lives in the stage like the calendar, so it keeps both.
+  const forkFull = state.screen === "existingFork" && forkVariant === "fullscreen";
   const trust = document.querySelector(".bd-trust");
-  if (trust) trust.style.display = (state.screen === "confirm" || state.screen === "existingFork") ? "none" : "";
-  // The existing-customer fork drops the page gradient onto plain bg (its loader
-  // uses the normal in-card loader on the gradient, like every other email).
-  document.body.classList.toggle("bd-plain-bg", state.screen === "existingFork");
+  if (trust) trust.style.display = (state.screen === "confirm" || forkFull) ? "none" : "";
+  document.body.classList.toggle("bd-plain-bg", forkFull);
   afterMount();
 }
 
@@ -501,6 +505,11 @@ function renderLoading() {
   if (state.layout === "v2") {
     return v2Layout(spinner);
   }
+  // Heading to the in-card fork → a single loader card (no calendar ghost prefill),
+  // so loader → fork card doesn't shift.
+  if (state.pendingFork && forkVariant === "incard") {
+    return stageLayout(`<div class="bd-v1card bd-v1card--loading">${spinner}</div>`);
+  }
   // v1 — ghost prefill card (reserves space) + the loader card, so the two-card
   // layout matches the calendar screen and loader → calendar doesn't jerk.
   return stageLayout(`<div class="bd-prefillcard bd-prefillcard--ghost" aria-hidden="true"></div><div class="bd-v1card bd-v1card--loading">${spinner}</div>`);
@@ -585,10 +594,33 @@ function renderExistingFork() {
       </div>
     </main>`;
   }
+  const org = companyHint(state.email);
+  // In-card variant: the two choices sit inside the right stage card, where the
+  // calendar would appear — reached via ?fork=incard / <body data-fork="incard">.
+  if (forkVariant === "incard") {
+    const inner = `
+      <div class="bd-forkcard">
+        <div class="bd-forkcard__head">
+          <h2 class="bd-h2">Your organization${org ? ` (${esc(org)})` : ""} already has an account</h2>
+          <p class="bd-sub">What are you here for?</p>
+        </div>
+        <div class="bd-forkcard__opts">
+          <button class="bd-optcard bd-optcard--primary" type="button" data-action="contact">
+            <span class="bd-optcard__title">Hiring solutions</span>
+            <span class="bd-optcard__desc">Add seats or products, or reach your account team.</span>
+          </button>
+          <button class="bd-optcard" type="button" data-action="fork" data-path="practice">
+            <span class="bd-optcard__title">Prepare &amp; practice</span>
+            <span class="bd-optcard__desc">Sharpen your skills with the HackerRank community.</span>
+          </button>
+        </div>
+      </div>`;
+    return stageLayout(`<div class="bd-v1card bd-v1card--fork">${inner}</div>`);
+  }
   return `
   <main class="bd-screen bd-xfork" aria-labelledby="bd-xf-title">
     <header class="bd-xfork__head">
-      <h1 class="bd-h1" id="bd-xf-title" style="--i:0">Your organization${companyHint(state.email) ? ` (${esc(companyHint(state.email))})` : ""} already has an account with us</h1>
+      <h1 class="bd-h1" id="bd-xf-title" style="--i:0">Your organization${org ? ` (${esc(org)})` : ""} already has an account with us</h1>
       <p class="bd-sub" style="--i:1">What are you here for?</p>
     </header>
     <div class="bd-aud">
