@@ -608,13 +608,10 @@ function renderExistingFork() {
         </button>
         <div class="bd-forkcard__head">
           <h2 class="bd-h2">Your organization${org ? ` (${esc(org)})` : ""} already has an account</h2>
-          <p class="bd-sub">Tell us what you're looking for and your account team will reach out.</p>
         </div>
         <form class="bd-forkcard__hiring" data-action="tcs-submit" novalidate>
-          <label class="bd-forkcard__label" for="bd-tcs-msg">Hiring solutions</label>
-          <p class="bd-forkcard__hint">Add seats or products, or reach your account team.</p>
           <textarea class="bd-input bd-textarea bd-textarea--lg" id="bd-tcs-msg" rows="6"
-            placeholder="What would you like to explore?">${esc(state.tcsMsg)}</textarea>
+            placeholder="Add seats or products, or reach your account team.">${esc(state.tcsMsg)}</textarea>
           ${state.tcsError ? `<p class="bd-error" role="alert">${esc(state.tcsError)}</p>` : ""}
           <button type="submit" class="bd-btn bd-btn--primary">Reach out to us</button>
         </form>
