@@ -54,6 +54,7 @@ const state = {
   tcsMsg: "",          // existing-customer (tcs.com) fork: hiring-solutions message
   tcsError: "",
   tcsSent: false,
+  tcsHiringOpen: false, // in-card fork: hiring option expanded to the message box
   pendingFork: false,  // loading → existing-customer fork
   rep: null,
   slots: null,
@@ -598,6 +599,25 @@ function renderExistingFork() {
   // In-card variant: the two choices sit inside the right stage card, where the
   // calendar would appear — reached via ?fork=incard / <body data-fork="incard">.
   if (forkVariant === "incard") {
+    // Hiring solutions expands in place into a short message box ("reach out to
+    // us"); Prepare & practice stays a plain redirect to the community.
+    const hiring = state.tcsHiringOpen
+      ? `
+          <div class="bd-optcard bd-optcard--primary bd-optcard--open">
+            <span class="bd-optcard__title">Hiring solutions</span>
+            <span class="bd-optcard__desc">Add seats or products, or reach your account team.</span>
+            <form class="bd-forkcard__form" data-action="tcs-submit" novalidate>
+              <textarea class="bd-input bd-textarea" id="bd-tcs-msg" rows="3"
+                placeholder="What would you like to explore?">${esc(state.tcsMsg)}</textarea>
+              ${state.tcsError ? `<p class="bd-error" role="alert">${esc(state.tcsError)}</p>` : ""}
+              <button type="submit" class="bd-btn bd-btn--primary">Reach out to us</button>
+            </form>
+          </div>`
+      : `
+          <button class="bd-optcard bd-optcard--primary" type="button" data-action="tcs-hiring">
+            <span class="bd-optcard__title">Hiring solutions</span>
+            <span class="bd-optcard__desc">Add seats or products, or reach your account team.</span>
+          </button>`;
     const inner = `
       <div class="bd-forkcard">
         <div class="bd-forkcard__head">
@@ -605,10 +625,7 @@ function renderExistingFork() {
           <p class="bd-sub">What are you here for?</p>
         </div>
         <div class="bd-forkcard__opts">
-          <button class="bd-optcard bd-optcard--primary" type="button" data-action="contact">
-            <span class="bd-optcard__title">Hiring solutions</span>
-            <span class="bd-optcard__desc">Add seats or products, or reach your account team.</span>
-          </button>
+          ${hiring}
           <button class="bd-optcard" type="button" data-action="fork" data-path="practice">
             <span class="bd-optcard__title">Prepare &amp; practice</span>
             <span class="bd-optcard__desc">Sharpen your skills with the HackerRank community.</span>
@@ -1119,6 +1136,7 @@ function loadProtoState(key) {
   state.validated = false;
   state.validatedEmail = "";
   state.emailPersonal = false;
+  state.tcsHiringOpen = false;
   // Personal emails are blocked on identify (business email required), so land
   // there with the prompt shown rather than jumping into the booking flow.
   if (personalEmail(s.email)) {
@@ -1192,7 +1210,7 @@ app.addEventListener("submit", (e) => {
     // Existing HRW customer (e.g. tcs.com) → practice-vs-hiring fork, not booking.
     if (existingCustomerFork(val)) {
       state.email = val;
-      state.tcsSent = false; state.tcsMsg = ""; state.tcsError = "";
+      state.tcsSent = false; state.tcsMsg = ""; state.tcsError = ""; state.tcsHiringOpen = false;
       state.protoState = null;
       // Same in-card loader as every other email (~2s), then the full-screen fork.
       const hint = companyHint(val);
@@ -1413,6 +1431,12 @@ app.addEventListener("click", (e) => {
     } else {
       setScreen("community");
     }
+  } else if (action === "tcs-hiring") {
+    // In-card fork: expand the Hiring option into its message box in place.
+    state.tcsHiringOpen = true;
+    render();
+    const ta = document.getElementById("bd-tcs-msg");
+    if (ta) ta.focus();
   } else if (action === "invite") {
     const val = document.getElementById("bd-invite").value.trim();
     const note = document.getElementById("bd-invite-note");

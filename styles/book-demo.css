@@ -414,6 +414,12 @@ img { display: block; max-width: 100%; }
 .bd-optcard--primary { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
 .bd-optcard__title { font-size: var(--hrds-text-subtitle-lg); font-weight: 500; }
 .bd-optcard__desc { color: var(--muted-foreground); font-size: var(--hrds-text-body-sm); }
+/* Expanded Hiring option (in-card fork): shows an inline "reach out" message box. */
+.bd-optcard--open { cursor: default; }
+.bd-optcard--open:hover { border-color: var(--primary); }
+.bd-forkcard__form { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.bd-forkcard__form .bd-textarea { width: 100%; resize: vertical; min-height: 76px; }
+.bd-forkcard__form .bd-btn { align-self: flex-start; }
 .bd-company { margin-top: 20px; }
 /* Existing-customer fork: note + a form-bearing option card (not a button). */
 /* Existing-customer fork: generic headline + two side-by-side cards, centered. */
