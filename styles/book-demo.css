@@ -444,6 +444,28 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .bd-xfork__head .bd-h1, .bd-xfork__head .bd-sub, .bd-xfork .hr1-aud__card { animation: none; }
 }
+
+/* ── Shared transition: loading → full-screen fork ─────────────────────────
+   Scoped to the `bd-forktransition` body class (added just for this swap), so
+   no other screen change is captured. The "Book a demo" context column is
+   lifted out and slid off to the left; the header is pinned so it doesn't
+   flicker; everything else (the loader card leaving, the fork + its own
+   staggered card reveal arriving) cross-fades via the live root snapshot. */
+.bd-forktransition .bd-stage__left { view-transition-name: bd-ctx; }
+.bd-forktransition .bd-header { view-transition-name: bd-header; } /* pin: no flicker */
+
+::view-transition-old(bd-ctx) {
+  animation: bd-ctx-exit 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes bd-ctx-exit {
+  to { transform: translateX(-115%); opacity: 0; }
+}
+::view-transition-group(root) { animation-duration: 0.6s; }
+::view-transition-old(root) { animation: bd-root-out 0.45s ease both; }
+::view-transition-new(root) { animation: bd-root-in 0.5s ease 0.08s both; }
+@keyframes bd-root-out { to { opacity: 0; } }
+@keyframes bd-root-in { from { opacity: 0; } }
+
 .bd-xfork__head { text-align: center; }
 .bd-xfork__org {
   display: inline-block; margin: 0 0 16px; padding: 6px 16px;

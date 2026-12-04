@@ -990,6 +990,22 @@ function setScreen(screen) {
   render();
 }
 
+/* Loading → full-screen fork: a shared transition. The "Book a demo" context
+   column slides off to the left while the audience cards come in, via the View
+   Transitions API. The `bd-forktransition` body class scopes the transition
+   names to just this swap so no other screen change is affected. Falls back to a
+   plain render when unsupported or when the user prefers reduced motion. */
+function transitionToExistingFork() {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (forkVariant === "fullscreen" && document.startViewTransition && !reduce) {
+    document.body.classList.add("bd-forktransition");
+    const vt = document.startViewTransition(() => setScreen("existingFork"));
+    vt.finished.finally(() => document.body.classList.remove("bd-forktransition"));
+  } else {
+    setScreen("existingFork");
+  }
+}
+
 /* Fast "backend" lookup fired when a valid email is entered: enrich, prefill
    size + location, then reveal those fields. */
 function startValidation(email) {
@@ -1220,7 +1236,7 @@ app.addEventListener("submit", (e) => {
       delay(2000).then(() => {
         if (state.screen === "loading" && state.pendingFork) {
           state.pendingFork = false;
-          setScreen("existingFork");
+          transitionToExistingFork();
         }
       });
       return;
