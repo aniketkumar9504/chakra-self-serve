@@ -1054,10 +1054,10 @@ img { display: block; max-width: 100%; }
 /* In-card existing-customer fork: content pinned to the top-left of the stage
    card (the tall message box makes vertical centering look off-balance). */
 .bd-v1card--fork { min-height: 512px; display: flex; flex-direction: column; justify-content: flex-start; }
-/* Fill the card height so the developer subline can sit at the very bottom. */
-.bd-forkcard { flex: 1; display: flex; flex-direction: column; gap: 18px; font-family: var(--font-ds); }
-/* Back link, pinned to the top with extra breathing room below it. */
-.bd-forkcard__back { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; color: var(--muted-foreground); font-weight: 500; margin-bottom: 20px; }
+/* Centered column; equal breathing room above the content and below the CTA. */
+.bd-forkcard { display: flex; flex-direction: column; gap: 18px; font-family: var(--font-ds); text-align: center; }
+/* Back link, centered, with matching space below it. */
+.bd-forkcard__back { align-self: center; display: inline-flex; align-items: center; gap: 6px; color: var(--muted-foreground); font-weight: 500; margin-bottom: 20px; }
 .bd-forkcard__back:hover { color: var(--foreground); }
 .bd-forkcard__head .bd-h2 { margin: 0; font-family: var(--font-heading, Georgia, serif); font-weight: 400; font-size: clamp(20px, 2vw, 26px); line-height: 1.15; }
 .bd-forkcard__head .bd-sub { margin: 8px 0 0; }
@@ -1066,9 +1066,11 @@ img { display: block; max-width: 100%; }
 .bd-forkcard__label { font-family: var(--font-ds); font-size: var(--hrds-text-subtitle-lg); font-weight: 500; color: var(--foreground); }
 .bd-forkcard__hint { margin: 0 0 6px; color: var(--muted-foreground); font-size: var(--hrds-text-body-sm); }
 .bd-textarea--lg { min-height: 132px; resize: vertical; }
-.bd-forkcard__hiring .bd-btn { align-self: flex-start; margin-top: 12px; }
-/* Prepare & practice: a quiet developer subline, pushed to the card bottom. */
-.bd-forkcard__dev { margin: auto 0 0; padding-top: 24px; color: var(--muted-foreground); font-size: var(--hrds-text-body-md); }
+/* Keep what the user types left-aligned even though the card is centered. */
+.bd-forkcard__hiring .bd-textarea { text-align: left; }
+.bd-forkcard__hiring .bd-btn { align-self: center; margin-top: 12px; }
+/* Prepare & practice: a quiet developer subline; space above matches Back→content. */
+.bd-forkcard__dev { margin: 20px 0 0; color: var(--muted-foreground); font-size: var(--hrds-text-body-md); }
 .bd-forkcard__devlink { font-weight: 500; color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
 .bd-forkcard__devlink:hover { color: var(--success-foreground, #0a8a48); }
 .bd-forkcard__opts { display: flex; flex-direction: column; gap: 12px; }
