@@ -606,15 +606,17 @@ function renderExistingFork() {
         <button class="bd-link bd-forkcard__back" type="button" data-action="back">
           <span aria-hidden="true">←</span> Back
         </button>
-        <div class="bd-forkcard__head">
-          <h2 class="bd-h2">Your organization${org ? ` (${esc(org)})` : ""} already has an account</h2>
+        <div class="bd-forkcard__main">
+          <div class="bd-forkcard__head">
+            <h2 class="bd-h2">Your organization${org ? ` (${esc(org)})` : ""} already has an account with us</h2>
+          </div>
+          <form class="bd-forkcard__hiring" data-action="tcs-submit" novalidate>
+            <textarea class="bd-input bd-textarea bd-textarea--lg" id="bd-tcs-msg" rows="6"
+              placeholder="Add seats or products, or reach your account team.">${esc(state.tcsMsg)}</textarea>
+            ${state.tcsError ? `<p class="bd-error" role="alert">${esc(state.tcsError)}</p>` : ""}
+            <button type="submit" class="bd-btn bd-btn--primary">Reach out to us</button>
+          </form>
         </div>
-        <form class="bd-forkcard__hiring" data-action="tcs-submit" novalidate>
-          <textarea class="bd-input bd-textarea bd-textarea--lg" id="bd-tcs-msg" rows="6"
-            placeholder="Add seats or products, or reach your account team.">${esc(state.tcsMsg)}</textarea>
-          ${state.tcsError ? `<p class="bd-error" role="alert">${esc(state.tcsError)}</p>` : ""}
-          <button type="submit" class="bd-btn bd-btn--primary">Reach out to us</button>
-        </form>
         <p class="bd-forkcard__dev">
           Looking to prepare &amp; practice?
           <button class="bd-link bd-forkcard__devlink" type="button" data-action="fork" data-path="practice">Join the community →</button>

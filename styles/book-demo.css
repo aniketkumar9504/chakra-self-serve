@@ -1054,10 +1054,14 @@ img { display: block; max-width: 100%; }
 /* In-card existing-customer fork: content pinned to the top-left of the stage
    card (the tall message box makes vertical centering look off-balance). */
 .bd-v1card--fork { min-height: 512px; display: flex; flex-direction: column; justify-content: flex-start; }
-/* Centered column; equal breathing room above the content and below the CTA. */
-.bd-forkcard { display: flex; flex-direction: column; gap: 18px; font-family: var(--font-ds); text-align: center; }
-/* Back link, centered, with matching space below it. */
-.bd-forkcard__back { align-self: center; display: inline-flex; align-items: center; gap: 6px; color: var(--muted-foreground); font-weight: 500; margin-bottom: 20px; }
+/* Back (top-left) → main content (centered) → footer (bottom). The main block
+   uses auto top/bottom margins, so the gap above it (from Back) equals the gap
+   below it (to the footer). */
+.bd-forkcard { flex: 1; display: flex; flex-direction: column; font-family: var(--font-ds); text-align: center; }
+/* Back link, top-left. */
+.bd-forkcard__back { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; color: var(--muted-foreground); font-weight: 500; }
+/* Heading + input + CTA, centered between Back and the footer with equal gaps. */
+.bd-forkcard__main { margin: auto 0; display: flex; flex-direction: column; gap: 22px; }
 .bd-forkcard__back:hover { color: var(--foreground); }
 .bd-forkcard__head .bd-h2 { margin: 0; font-family: var(--font-heading, Georgia, serif); font-weight: 400; font-size: clamp(20px, 2vw, 26px); line-height: 1.15; }
 .bd-forkcard__head .bd-sub { margin: 8px 0 0; }
@@ -1069,8 +1073,8 @@ img { display: block; max-width: 100%; }
 /* Keep what the user types left-aligned even though the card is centered. */
 .bd-forkcard__hiring .bd-textarea { text-align: left; }
 .bd-forkcard__hiring .bd-btn { align-self: center; margin-top: 12px; }
-/* Prepare & practice: a quiet developer subline; space above matches Back→content. */
-.bd-forkcard__dev { margin: 20px 0 0; color: var(--muted-foreground); font-size: var(--hrds-text-body-md); }
+/* Prepare & practice: a quiet developer subline, bottom-aligned as a footer. */
+.bd-forkcard__dev { margin: 0; color: var(--muted-foreground); font-size: var(--hrds-text-body-md); }
 .bd-forkcard__devlink { font-weight: 500; color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
 .bd-forkcard__devlink:hover { color: var(--success-foreground, #0a8a48); }
 .bd-forkcard__opts { display: flex; flex-direction: column; gap: 12px; }
