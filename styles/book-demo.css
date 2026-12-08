@@ -1051,9 +1051,9 @@ img { display: block; max-width: 100%; }
   /* No backdrop-filter support → fall back to a near-opaque card so it stays legible. */
   .bd-v1card { background: color-mix(in srgb, #fff 92%, transparent); }
 }
-/* In-card existing-customer fork: two choices inside the stage card (matches the
-   loader/calendar height so the hand-off doesn't shift). */
-.bd-v1card--fork { min-height: 512px; display: flex; flex-direction: column; justify-content: center; }
+/* In-card existing-customer fork: content pinned to the top-left of the stage
+   card (the tall message box makes vertical centering look off-balance). */
+.bd-v1card--fork { min-height: 512px; display: flex; flex-direction: column; justify-content: flex-start; }
 .bd-forkcard { display: flex; flex-direction: column; gap: 18px; font-family: var(--font-ds); }
 /* Back link, pinned to the top of the card. */
 .bd-forkcard__back { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; color: var(--muted-foreground); font-weight: 500; }
