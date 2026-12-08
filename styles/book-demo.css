@@ -1057,7 +1057,7 @@ img { display: block; max-width: 100%; }
 /* Back (top-left) → main content (centered) → footer (bottom). The main block
    uses auto top/bottom margins, so the gap above it (from Back) equals the gap
    below it (to the footer). */
-.bd-forkcard { flex: 1; display: flex; flex-direction: column; font-family: var(--font-ds); text-align: center; }
+.bd-forkcard { flex: 1; display: flex; flex-direction: column; font-family: var(--font-ds); text-align: left; }
 /* Back link, top-left. */
 .bd-forkcard__back { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; color: var(--muted-foreground); font-weight: 500; }
 /* Heading + input + CTA, centered between Back and the footer with equal gaps. */
@@ -1072,7 +1072,7 @@ img { display: block; max-width: 100%; }
 .bd-textarea--lg { min-height: 132px; resize: vertical; }
 /* Keep what the user types left-aligned even though the card is centered. */
 .bd-forkcard__hiring .bd-textarea { text-align: left; }
-.bd-forkcard__hiring .bd-btn { align-self: center; margin-top: 12px; }
+.bd-forkcard__hiring .bd-btn { align-self: flex-start; margin-top: 12px; }
 /* Prepare & practice: a quiet developer subline, bottom-aligned as a footer. */
 .bd-forkcard__dev { margin: 0; color: var(--muted-foreground); font-size: var(--hrds-text-body-md); }
 .bd-forkcard__devlink { font-weight: 500; color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
